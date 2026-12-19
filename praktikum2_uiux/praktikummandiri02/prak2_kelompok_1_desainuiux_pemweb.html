@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pemesanan Barang</title>
+</head>
+<body>
+  <main>
+    <h1>Form Pemesanan Barang</h1>
+    <nav aria-label="Navigasi utama">
+      <a href="../index.html">Home</a> |
+      <a href="#">Generate Link</a> |
+      <a href="#">Transaction History</a> |
+      <a href="#">Policy</a> |
+      <a href="#">Logout</a>
+    </nav>
+
+    <h2>Detail Barang</h2>
+    <form action="hasil_pemesanan_barang.html" method="get">
+      <p>
+        <label for="picture">Upload Picture:</label>
+        <input type="file" id="picture" name="picture" accept="image/*">
+      </p>
+      <p>
+        <label for="title">Title Here:</label>
+        <input type="text" id="title" name="title" value="MacBook Air £800" required>
+      </p>
+      <p>
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description" rows="5" cols="30">Year: 2009
+Model:
+Condition: Mint</textarea>
+      </p>
+      <p>
+        <label for="account">Account Number:</label>
+        <input type="text" id="account" name="account" value="123-456-789-0">
+      </p>
+      <p>
+        <label for="bank">Bank:</label>
+        <select id="bank" name="bank">
+          <option value="HSBC" selected>HSBC</option>
+          <option value="BCA">BCA</option>
+          <option value="Mandiri">Mandiri</option>
+          <option value="BNI">BNI</option>
+        </select>
+      </p>
+      <p>
+        <label for="holder">Account Holder:</label>
+        <input type="text" id="holder" name="holder" value="Name Here">
+      </p>
+      <p>
+        <label for="transaction">Transaction:</label>
+        <select id="transaction" name="transaction">
+          <option value="1" selected>1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+        <br>
+        If the transaction is for 3 persons, choose 3 from the drop-down list.
+      </p>
+      <p>
+        <label><input type="checkbox" name="mobile" value="yes" checked> Send to Mobile Phone</label><br>
+        <label><input type="checkbox" name="emailcopy" value="yes" checked> Send to Email</label>
+      </p>
+      <p>
+        <label for="mobilephone">Send to Mobile Phone:</label>
+        <input type="tel" id="mobilephone" name="mobilephone">
+      </p>
+      <p>
+        <label for="sendemail">Send to Email:</label>
+        <input type="email" id="sendemail" name="sendemail">
+      </p>
+      <p><button type="submit">Generate Nabr Link</button></p>
+    </form>
+  </main>
+</body>
+</html>

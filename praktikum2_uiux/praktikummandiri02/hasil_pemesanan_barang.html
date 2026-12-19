@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Pemesanan Barang</title>
+</head>
+<body>
+  <main>
+    <h1>Hasil Pemesanan Barang</h1>
+    <nav aria-label="Navigasi utama">
+      <a href="../index.html">Home</a> |
+      <a href="prak2_kelompok_1_desainuiux_pemweb.html">Register</a> |
+      <a href="#">Policy</a> |
+      <a href="#">About</a>
+    </nav>
+
+    <h2>Detail Barang</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Title Here:</th><td id="result-title"></td></tr>
+        <tr><th scope="row">Description:</th><td><pre id="result-description"></pre></td></tr>
+        <tr><th scope="row">Total Amount:</th><td id="result-amount">£800</td></tr>
+        <tr><th scope="row">Pay to:</th><td id="result-pay-to"></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Payment Details</h2>
+    <form>
+      <p>
+        <label for="payment-type">Payment Type:</label>
+        <select id="payment-type" name="payment-type">
+          <option>Visa Debit</option>
+          <option>Visa Credit</option>
+          <option>Mastercard</option>
+        </select>
+      </p>
+      <p>
+        <label for="account-holder">Account Holder:</label>
+        <input type="text" id="account-holder" name="account-holder">
+      </p>
+      <p>
+        <label for="account-no">Account No:</label>
+        <input type="text" id="account-no" name="account-no">
+      </p>
+      <p>
+        <label><input type="checkbox" id="send-mobile" name="send-mobile"> Send to Mobile Phone</label><br>
+        <label><input type="checkbox" id="send-email" name="send-email"> Email me a copy of transaction</label>
+      </p>
+      <p>
+        <label for="result-mobile">Send to Mobile Phone:</label>
+        <input type="tel" id="result-mobile" name="mobilephone">
+      </p>
+      <p>
+        <label for="result-email">Send to Email:</label>
+        <input type="email" id="result-email" name="sendemail">
+      </p>
+      <p><button type="button">Pay using QuidLink</button></p>
+    </form>
+
+    <p><a href="prak2_kelompok_1_desainuiux_pemweb.html">Back to Form</a></p>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const amountMatch = (params.get("title") || "").match(/[£$]\s?\d+(?:\.\d{2})?/);
+
+    document.getElementById("result-title").textContent = params.get("title") || "-";
+    document.getElementById("result-description").textContent = params.get("description") || "-";
+    document.getElementById("result-pay-to").textContent = params.get("account") || "-";
+    document.getElementById("account-holder").value = params.get("holder") || "";
+    document.getElementById("account-no").value = params.get("account") || "";
+    document.getElementById("result-mobile").value = params.get("mobilephone") || "";
+    document.getElementById("result-email").value = params.get("sendemail") || "";
+    document.getElementById("send-mobile").checked = params.has("mobile");
+    document.getElementById("send-email").checked = params.has("emailcopy");
+    if (amountMatch) {
+      document.getElementById("result-amount").textContent = amountMatch[0];
+    }
+  </script>
+</body>
+</html>
